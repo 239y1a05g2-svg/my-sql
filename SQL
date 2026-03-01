@@ -1,0 +1,210 @@
+create database day2;
+use day2;
+
+create table student(
+sno int,
+sname varchar(40),
+dob date
+);
+insert  into student values (1,"vishnu",'2004-06-23');
+insert into student values(2,"vardhan",'2005-4-11');
+select * from student;
+
+create table emp1(
+eid int primary key,
+name varchar(40) not null,
+salary int  ,
+bg varchar(10) default "o+ve",
+age int check(age between 18 and 60) ,
+email varchar(30) unique  
+);
+INSERT INTO emp1 
+VALUES (112, "Ramu", 50001, NULL, 40, "ramu1223@gmail.com");
+
+INSERT INTO emp1 
+VALUES (11, "Raju", 5000, "o+ve", 19, "raju123@gmail.com");
+
+INSERT INTO emp1 (eid, name, salary, bg, age, email) 
+VALUES (112, "Ramu1", 50001, "o+ve", 40, "ramu123@gmail.com");
+
+
+
+
+
+
+
+
+
+create table patient1(
+pid int,
+fname varchar(30),
+lname varchar(30),
+age int,
+bg varchar(10) NULL
+
+);
+INSERT INTO patient1 VALUES (1,'madhava','reddy',45,'o+ve');
+INSERT INTO patient1 VALUES (2,'abhinav','bandra',45,'o-ve');
+INSERT INTO patient1 VALUES (4,'hari','kiran',60,'b-ve');
+INSERT INTO patient1 VALUES (3,'madhava','kiran',52,'o+ve');
+INSERT INTO patient1 VALUES (5,'veena','kumari',42,NULL);
+INSERT INTO patient1 VALUES (6,'k_iran','kumar',39,'b-ve');
+INSERT INTO patient1 VALUES (2,'abhinav','bandra',45,'o-ve');
+INSERT INTO patient1 VALUES (7,'mahes%h','nambootri',36,'b+ve');
+INSERT INTO patient1 VALUES (8,'rahul','kumar',46,'b-ve');
+INSERT INTO patient1 VALUES (9,'bharat','kumar',56,'b-ve');
+select * from patient1;
+select pid,fname,lname,age,bg from patient1;
+select concat(fname,' ',lname ) as fullname,pid,age from patient1;
+update patient1 set age=age+2 where pid is not null;
+SET SQL_SAFE_UPDATES = 0;
+UPDATE patient1 SET age = age + 2;
+select age from patient1;
+UPDATE patient1 SET age = age - 2;
+select age from patient1;
+select concat(fname,' ',lname,"'s bg is",bg,"and he/she is from india") as patient_details from patient1;
+
+
+---------------------------------------
+
+create table state(
+state_id int primary key,
+state_name varchar(50)
+);
+insert into state values(1, 'karnataka');
+insert into state values(2, 'andhrapradesh');
+insert into state values(3, 'kerala');
+select * from state;
+create table blood_group(
+b_id int primary key,
+b_g varchar(10)
+);
+insert into blood_group values(1,'O+ve');
+insert into blood_group values(2,'O-ve');
+insert into blood_group values(3,'b+ve');
+insert into blood_group values(4,'b-ve');
+select * from blood_group;
+  
+  
+  create table emp2(
+  eid int primary key,
+  ename varchar(50),
+  age int,
+  bg_id int,
+  state_id int,
+  foreign key (bg_id) references blood_group(b_id),
+  foreign key (state_id) references state(state_id)
+  );
+  INSERT INTO emp2 VALUES
+(1, 'madhesh', 25, 1, 1),
+(2, 'suresh', 24, 2, 2),
+(3, 'veena', 30, 2, 1),
+(4, 'kiran', 35, 3, 1),
+(5, 'ravi', 25, 3, 3);
+  select * from emp2; 
+  
+  
+  create table emp3(
+  eid int primary key,
+  fname varchar(50),
+  sname varchar(50),
+  age int,
+  salary int,
+  dept varchar(20),
+  dob date
+  ); 
+  INSERT INTO emp3 (eid, fname, sname, age, salary, dept, dob) VALUES
+(1, 'rajeev', 'sukla', 23, 12000, '.net', '2011-10-23'),
+(2, 'sowmya', 'kumari', 23, 19000, 'db', '2010-11-13'),
+(3, 'kishore', 'kumar', 27, 36000, 'android', '2011-10-16'),
+(4, 'abhimanyu', 'biswal', 22, NULL, 'android', '2010-02-20'),
+(5, 'soni', 'kumar', 24, 21800, '.net', '2009-06-21'),
+(6, 'anu', 'singh', 22, 12000, 'db', '2010-10-23'),
+(7, 'dinesh', 'mohany', 23, 15000, '.net', '2009-08-26'),
+(8, 'nishala', 'kumari', 22, 18000, 'db', '2008-07-19');
+select * from emp3;
+
+select concat(fname,sname),age from emp3;
+select concat(fname,' ',sname) as fullname,age from emp3;
+ select concat(fname,' ',sname) as 'fullname' ,age from emp3 order by age desc;
+  select concat(fname,' ',sname) as 'fullname' ,age from emp3 order by age desc limit 4;
+   select concat(fname,' ',sname) as 'fullname' ,age from emp3 order by age desc limit 3,2;
+   select * from emp3 order by fname asc,sname desc;
+select * from emp3 order by sname asc,fname desc;
+select concat(fname,sname) as ‘fullname’, age from emp3 order by age;
+select fname,age from emp3 order by concat('helo',fname,sname) desc;
+select age from emp3 order by age desc;
+
+------------------------------
+distict
+CREATE TABLE emp4 (
+    eid INT,
+    fname VARCHAR(40),
+    lname VARCHAR(40),
+    age INT,
+    salary INT,
+    dept VARCHAR(40),
+    doj DATE
+);
+
+INSERT INTO emp4 VALUES
+(1, 'rajeev', 'sukla', 23, 12000, '.net', '2011-10-23'),
+(2, 'sowmya', 'kumari', 23, 19000, 'db', '2010-11-13'),
+(3, 'kishore', 'kumar', 27, 36000, 'android', '2011-10-16'),
+(4, 'abinanyu', 'biswal', 22, NULL, 'android', '2010-02-20'),
+(5, 'soni', 'kumar', 24, 21800, '.net', '2009-06-21'),
+(6, 'anu', 'singh', 22, 12000, 'db', '2010-10-23'),
+(7, 'dinesh', 'mohanty', 23, 15000, '.net', '2009-08-26'),
+(8, 'nishala', 'kumari', 22, 18000, 'db', '2008-07-19'),
+(1, 'rajeev', 'sukla', 23, 12000, '.net', '2011-10-23');
+select * from emp4;
+select distinct * from emp4;
+select distinct lname from emp4;
+select distinct fname, age from emp4;
+select distinct age, dept from emp4;
+select distinct fname, age,dept from emp4 order by age desc;
+use day1;
+select * from emp3 where fname like '_a%';
+select * from emp3 where fname like '%a%';
+select * from emp3 where sname like '%a_';
+select * from emp3 where fname like '%a%' order by salary desc;
+select * from emp3 where fname not like '%a';
+select * from emp3 where sname not like '%a';
+ insert into emp3(eid,fname,lname,age,salary,dept,dob)
+values(9,'giri','babu',27,18000,'.net','2014-06-24');
+select avg(age) from emp3;
+select avg(salary) from emp3;
+select max(age) from emp3;
+select max(salary) from emp3;
+select sum(salary) as 'tot_salary' from emp3;
+select count(*) as 'result' from emp3;
+SELECT fname
+FROM patient1
+WHERE age = (SELECT MIN(age) FROM patient1);
+CREATE TABLE T1 (
+    c1 INT,
+    c2 VARCHAR(10),
+    c3 INT
+);
+INSERT INTO T1 VALUES (1, 'AA', 30);
+INSERT INTO T1 VALUES (2, 'BB', 80);
+INSERT INTO T1 VALUES (6, 'UU', 90);
+SELECT * FROM T1;
+select c1,c2 from t1 group by c1,c2;
+select c1,c2 from t1 group by c1,c2,c3 ;
+select c1,c2,avg(c3) from t1 group by c1,c2;
+select bg, count(*) as'count' from patient1 group by bg;
+select dept from emp3 group by dept;
+select max(age) as 'maxage' ,bg from patient1 group by bg;
+select lname ,min(age) from patient1 group by bg,lname;
+select * from patient1;
+select * from patient1 where age=(select age from patient1 where pid in (1,3,6));
+SELECT *
+FROM patient1
+WHERE age IN (
+    SELECT age
+    FROM patient1
+    WHERE pid IN (1,3,6)
+);
+select e1.salary from emp3 e1 where 1=
+(select count(*) from emp3 e2 where e2.salary>e1.salary);
